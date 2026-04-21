@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Vision for Emmbi Industries — Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:         #F7F7F3;
+  --surface:    #FFFFFF;
+  --border:     #E4E4DE;
+  --border-2:   #D4D4CC;
+
+  --accent:     #C7451B;
+  --accent-dim: #FDF0E9;
+
+  --text:       #141417;
+  --text-2:     #5B5E68;
+  --text-3:     #8B8E96;
+
+  --f-display:  "Archivo", ui-sans-serif, sans-serif;
+  --f-body:     "Manrope", ui-sans-serif, sans-serif;
+  --f-mono:     "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--f-body);
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- TOP NAV ---------- */
+.topnav {
+  position: sticky; top: 0;
+  backdrop-filter: blur(12px);
+  background: rgba(247, 247, 243, 0.85);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  padding: 18px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.brand {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 15px; letter-spacing: 0.02em;
+  color: var(--text);
+}
+.brand span { color: var(--accent); }
+.topnav-meta {
+  font-family: var(--f-mono); font-size: 12px;
+  color: var(--text-3); letter-spacing: 0.05em;
+}
+
+/* ---------- LAYOUT ---------- */
+main { position: relative; }
+section {
+  padding: 100px 48px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.label {
+  display: inline-block;
+  font-family: var(--f-mono); font-size: 12px;
+  color: var(--accent); letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.title {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 48px; line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 20px;
+  max-width: 820px;
+}
+.subtitle {
+  font-size: 19px; color: var(--text-2);
+  max-width: 680px; margin-bottom: 64px;
+  line-height: 1.6;
+}
+
+hr.divider {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  padding-top: 120px;
+  padding-bottom: 100px;
+}
+.hero h1 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 80px; line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 36px;
+  max-width: 960px;
+}
+.hero h1 .accent { color: var(--accent); }
+.hero p {
+  font-size: 21px; color: var(--text-2);
+  max-width: 660px; line-height: 1.6;
+  margin-bottom: 64px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+}
+.hero-meta > div { min-width: 140px; }
+.hero-meta .k {
+  font-family: var(--f-mono); font-size: 11px;
+  color: var(--text-3); letter-spacing: 0.14em;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.hero-meta .v {
+  font-weight: 600; font-size: 16px; color: var(--text);
+}
+
+/* ---------- UNDERSTANDING ---------- */
+.understand-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 72px;
+  align-items: start;
+}
+.portfolio-list > div {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+}
+.portfolio-list > div:last-child { border-bottom: none; }
+.portfolio-list .idx {
+  font-family: var(--f-mono); font-size: 13px;
+  color: var(--text-3);
+}
+.portfolio-list .name {
+  font-weight: 600; font-size: 17px;
+  color: var(--text); margin-bottom: 4px;
+}
+.portfolio-list .desc {
+  font-size: 15px; color: var(--text-2); line-height: 1.55;
+}
+
+.understand-side h3 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 24px; margin-bottom: 20px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.understand-side p {
+  color: var(--text-2); font-size: 17px;
+  margin-bottom: 16px; line-height: 1.7;
+}
+.understand-side p strong { color: var(--text); font-weight: 600; }
+
+/* ---------- CHALLENGES ---------- */
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 40px;
+}
+.challenge .n {
+  font-family: var(--f-mono); font-size: 12px;
+  color: var(--accent); letter-spacing: 0.14em;
+  margin-bottom: 14px;
+}
+.challenge h4 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 20px; margin-bottom: 12px;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+.challenge p {
+  font-size: 15.5px; color: var(--text-2); line-height: 1.6;
+}
+
+/* ---------- SOLUTIONS ---------- */
+.solution-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.solution {
+  padding: 30px 30px;
+  background: var(--surface);
+}
+.solution-head {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 12px;
+}
+.solution .icon {
+  width: 38px; height: 38px;
+  background: var(--accent-dim);
+  border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent); flex-shrink: 0;
+}
+.solution .icon svg { width: 20px; height: 20px; }
+.solution h3 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 18px; letter-spacing: -0.005em;
+  color: var(--text);
+}
+.solution p {
+  font-size: 15.5px; color: var(--text-2); line-height: 1.6;
+}
+
+/* ---------- BENEFITS ---------- */
+.benefit-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 56px;
+}
+.benefit .stat {
+  font-family: var(--f-display); font-weight: 700;
+  color: var(--accent); font-size: 16px;
+  letter-spacing: -0.005em;
+  margin-bottom: 10px;
+}
+.benefit h4 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 19px; margin-bottom: 10px;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+.benefit p {
+  font-size: 15.5px; color: var(--text-2); line-height: 1.6;
+}
+
+/* ---------- IMPLEMENTATION ---------- */
+.impl-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+.impl-step .n {
+  font-family: var(--f-mono); font-size: 12px;
+  color: var(--accent); letter-spacing: 0.14em;
+  margin-bottom: 14px;
+}
+.impl-step h4 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 18px; margin-bottom: 10px;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+.impl-step p {
+  font-size: 15px; color: var(--text-2); line-height: 1.6;
+}
+
+.impl-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.impl-facts .k {
+  font-family: var(--f-mono); font-size: 11px;
+  color: var(--text-3); letter-spacing: 0.14em;
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.impl-facts .v {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 22px; margin-bottom: 8px;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.impl-facts .d {
+  font-size: 14.5px; color: var(--text-2); line-height: 1.55;
+}
+
+/* ---------- WHY US ---------- */
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 64px;
+}
+.why-card {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.why-card .n {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 28px; color: var(--accent);
+  letter-spacing: -0.02em;
+}
+.why-card h4 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 19px; margin-bottom: 10px;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+.why-card p {
+  font-size: 15.5px; color: var(--text-2); line-height: 1.6;
+}
+
+/* ---------- SCENARIOS ---------- */
+.scenario {
+  padding: 36px 0;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 28px;
+}
+.scenario:last-child { border-bottom: none; }
+.scenario .n {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 26px; color: var(--accent);
+  letter-spacing: -0.01em;
+}
+.scenario h4 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 21px; margin-bottom: 12px;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+.scenario p {
+  font-size: 17px; color: var(--text-2); line-height: 1.65;
+  max-width: 780px;
+}
+.scenario .outcome {
+  margin-top: 16px;
+  font-size: 15px;
+  color: var(--accent);
+  font-family: var(--f-mono);
+}
+
+/* ---------- NEXT STEP ---------- */
+.next-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 64px;
+}
+.next-card {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.next-card .n {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 28px; color: var(--accent);
+  letter-spacing: -0.02em;
+}
+.next-card h4 {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: 19px; margin-bottom: 10px;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+.next-card p {
+  font-size: 15.5px; color: var(--text-2); line-height: 1.6;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  padding: 32px 48px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--f-mono); font-size: 12px;
+  color: var(--text-3); letter-spacing: 0.08em;
+  max-width: 1120px; margin: 0 auto;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1000px) {
+  section { padding: 72px 32px; }
+  .hero h1 { font-size: 58px; }
+  .title { font-size: 36px; }
+  .hero p { font-size: 19px; }
+  .subtitle { font-size: 17px; }
+  .understand-grid { grid-template-columns: 1fr; gap: 40px; }
+  .challenge-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .solution-list { grid-template-columns: 1fr; }
+  .benefit-list { grid-template-columns: 1fr; gap: 32px; }
+  .impl-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .impl-facts { grid-template-columns: 1fr; gap: 24px; }
+  .why-grid { grid-template-columns: 1fr; gap: 32px; }
+  .next-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 640px) {
+  section { padding: 60px 22px; }
+  .topnav { padding: 14px 22px; }
+  .topnav-meta { display: none; }
+  .hero { padding-top: 80px; padding-bottom: 72px; }
+  .hero h1 { font-size: 42px; }
+  .hero p { font-size: 17px; }
+  .title { font-size: 30px; }
+  .subtitle { font-size: 16px; }
+  .challenge-grid { grid-template-columns: 1fr; gap: 32px; }
+  .impl-grid { grid-template-columns: 1fr; gap: 32px; }
+  .scenario { grid-template-columns: 1fr; gap: 8px; }
+  .hero-meta { gap: 24px; }
+  footer { padding: 24px 22px; flex-direction: column; gap: 10px; }
+}
+
+/* ---------- PRINT ---------- */
+@media print {
+  .topnav { display: none; }
+  section { page-break-after: always; }
+  body { background: white; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand">Vision AI <span>/</span> Emmbi Proposal</div>
+</nav>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="label">Proposal for Emmbi Industries Limited, Silvassa</div>
+  <h1>AI vision for <span class="accent">safer, smarter</span> manufacturing.</h1>
+  <p>
+    A proposal for the AI-powered camera capabilities we can build and install at your Silvassa
+    facility — using the CCTV infrastructure you already own — to strengthen safety, quality,
+    and productivity across FIBC and woven-polymer operations.
+  </p>
+
+  <div class="hero-meta">
+    <div><div class="k">Prepared For</div><div class="v">Emmbi Industries Ltd.</div></div>
+    <div><div class="k">Focus Site</div><div class="v">Silvassa Factory</div></div>
+    <div><div class="k">Scope</div><div class="v">AI Camera Platform</div></div>
+    <div><div class="k">Status</div><div class="v">Proposal for Discussion</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ============ UNDERSTANDING ============ -->
+<section id="understanding">
+  <div class="label">Company Understanding</div>
+  <h2 class="title">We read your world before writing a proposal.</h2>
+  <p class="subtitle">
+    Emmbi is not a typical packaging company. You span standard FIBCs, advanced composites for
+    hazardous materials, liners, water-conservation products, and agro-polymer films — each with
+    its own production flow, its own safety protocol, and its own audit regime.
+  </p>
+
+  <div class="understand-grid">
+    <div class="portfolio-list">
+      <div>
+        <span class="idx">01</span>
+        <div>
+          <div class="name">Speciality Packaging</div>
+          <div class="desc">Standard FIBC, Tunnel-Lift, Quad Ton, Woven Sacks, BOPP Coated, Leno Bags</div>
+        </div>
+      </div>
+      <div>
+        <span class="idx">02</span>
+        <div>
+          <div class="name">Advance Composites</div>
+          <div class="desc">UN-Certified, Type-C / Type-D Conductive, Flame Retardant, Asbestos Range, Fall Arrest</div>
+        </div>
+      </div>
+      <div>
+        <span class="idx">03</span>
+        <div>
+          <div class="name">Liners</div>
+          <div class="desc">PP, Conductive, EVOH, Aluminum (Aroma Lock), Anti-Static L2</div>
+        </div>
+      </div>
+      <div>
+        <span class="idx">04</span>
+        <div>
+          <div class="name">Water Conservation</div>
+          <div class="desc">Geo Bags, Canal Liner, Pond Liner, Flexi Tank, Flood Control</div>
+        </div>
+      </div>
+      <div>
+        <span class="idx">05</span>
+        <div>
+          <div class="name">Agro Polymer</div>
+          <div class="desc">Ground Cover, Weed Mats, Mulch Films, Crop Cover</div>
+        </div>
+      </div>
+      <div>
+        <span class="idx">06</span>
+        <div>
+          <div class="name">Slings &amp; Protective Covers</div>
+          <div class="desc">Industrial slings, furniture protection, technical fabrics</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="understand-side">
+      <h3>What this tells us about your floor</h3>
+      <p>
+        You run <strong>multiple production flows under one roof</strong> — extrusion, weaving,
+        coating, printing, cutting, stitching, and specialised finishing including
+        <strong>Emmbi CleanTec clean-room assembly</strong>.
+      </p>
+      <p>
+        Parts of your floor carry <strong>extraordinary risk</strong>: polymer dust near Type-C/D
+        production, solvent printing near flame-retardant lines, and asbestos-range handling.
+        Other parts — CleanTec, food-grade, pharma-grade — carry <strong>extraordinary hygiene</strong>
+        requirements.
+      </p>
+      <p>
+        And as a <strong>listed company</strong>, every incident, every defect, and every customer
+        audit has paperwork attached to it.
+      </p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ============ CHALLENGES ============ -->
+<section id="challenges">
+  <div class="label">Where the Risk Lives</div>
+  <h2 class="title">Six pressure points we built the solution around.</h2>
+  <p class="subtitle">
+    Drawn specifically from Emmbi's product mix and plant reality — not generic manufacturing risks.
+  </p>
+
+  <div class="challenge-grid">
+    <div class="challenge">
+      <div class="n">01</div>
+      <h4>UN, Type-C &amp; Asbestos Lines</h4>
+      <p>Static-sensitive conductive bag production, flame-retardant ranges, and asbestos-handling bays where every PPE lapse is a potential incident report.</p>
+    </div>
+    <div class="challenge">
+      <div class="n">02</div>
+      <h4>CleanTec Hygiene Compliance</h4>
+      <p>Aroma-Lock, food-grade, and pharma-grade FIBC production demands continuous hair-net, beard-cover, glove, and footwear compliance — every worker, every shift.</p>
+    </div>
+    <div class="challenge">
+      <div class="n">03</div>
+      <h4>Heavy Load Handling</h4>
+      <p>Filled FIBCs, Quad-Ton, and Tunnel-Lift bags (1,000–1,500 kg) hoisted and loaded near ground-level workers — the single largest physical risk on the floor.</p>
+    </div>
+    <div class="challenge">
+      <div class="n">04</div>
+      <h4>Polymer &amp; Solvent Fire Load</h4>
+      <p>Polymer granules, printing inks, solvent-based coatings, and rolls of finished fabric create a fire load that conventional smoke detectors alone cannot cover.</p>
+    </div>
+    <div class="challenge">
+      <div class="n">05</div>
+      <h4>Safety-Critical Quality Escapes</h4>
+      <p>A missed stitch on a Fall-Arrest FIBC or UN-certified bag is not a cosmetic defect — it is a safety-critical failure that can reach a customer or a regulator.</p>
+    </div>
+    <div class="challenge">
+      <div class="n">06</div>
+      <h4>Listed-Company Audit Load</h4>
+      <p>SEBI disclosures, ESG reporting, ISO, BRC, FSSC 22000, and individual customer audits each demand evidence trails assembled manually by your team today.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ============ SOLUTIONS ============ -->
+<section id="solutions">
+  <div class="label">AI Camera Solutions</div>
+  <h2 class="title">Ten capabilities we propose to build. One platform.</h2>
+  <p class="subtitle">
+    Each capability below is a scope we would design, build, and install for Emmbi — an AI model
+    trained and tuned for your specific production flows at Silvassa, not an off-the-shelf product.
+  </p>
+
+  <div class="solution-list">
+
+    <div class="solution">
+      <div class="solution-head">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L4 7v5c0 5 3 8 8 10 5-2 8-5 8-10V7l-8-5z"/><path d="M9 11h6"/></svg>
+        </div>
+        <h3>PPE &amp; CleanTec Compliance</h3>
+      </div>
+      <p>Detects helmets, gloves, high-vis vests, safety shoes — and for CleanTec lines, hair nets, beard covers, and sleeve protection. Per-zone rules so the same camera knows CleanTec from general shop floor.</p>
+    </div>
+
+    <div class="solution">
+      <div class="solution-head">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="3"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M3 11l2 2M21 11l-2 2"/></svg>
+        </div>
+        <h3>Worker Safety &amp; Proximity</h3>
+      </div>
+      <p>Virtual fences around looms, extruders, stitching machines, and forklift aisles. Instant alerts when a worker breaches a restricted zone — critical on Type-C/D conductive bag lines.</p>
+    </div>
+
+    <div class="solution">
+      <div class="solution-head">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2c-1 3-3 5-3 8a3 3 0 0 0 6 0c0-1-1-2-1-3"/><path d="M12 2c3 3 6 6 6 11a6 6 0 0 1-12 0"/></svg>
+        </div>
+        <h3>Fire &amp; Smoke Detection</h3>
+      </div>
+      <p>Visual fire and smoke recognition in polymer storage, solvent-based printing, and near flame-retardant production — often seconds before conventional sensors trigger.</p>
+    </div>
+
+    <div class="solution">
+      <div class="solution-head">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3>Intrusion &amp; After-Hours Security</h3>
+      </div>
+      <p>Perimeter monitoring after working hours, unauthorized entry into raw-material yards and dispatch bays, and tampering at high-value areas — with direct security escalation.</p>
+    </div>
+
+    <div class="solution">
+      <div class="solution-head">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>Idle-Time &amp; Productivity</h3>
+      </div>
+      <p>Measures dwell time at each workstation. Flags unusually idle stations, extended absences near active lines, and pattern-level productivity gaps across shifts.</p>
+    </div>
+
+    <div class="solution">
+      <div class="solution-head">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+        </div>
+        <h3>Heavy-Load &amp; Material Handling</h3>
+      </div>
+      <p>Monitors FIBC loading/unloading, swing detection during hoisting, pedestrian-in-path warnings at weighing stations, and truck-dock safety during Quad-Ton dispatch.</p>
+    </div>
+
+    <div class="solution">
+      <div class="solution-head">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+        </div>
+        <h3>Quality Inspection</h3>
+      </div>
+      <p>Detects weaving gaps, stitch misses on Fall-Arrest and UN-certified bags, print misalignment, coating unevenness, and seam-weld integrity on Geo Bags and Pond Liners.</p>
+    </div>
+
+    <div class="solution">
+      <div class="solution-head">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        </div>
+        <h3>Warehouse &amp; Inventory Movement</h3>
+      </div>
+      <p>Rack occupancy heatmaps, aisle congestion, SKU stacking compliance, anomaly detection in movement patterns, and dispatch-area turnaround tracking.</p>
+    </div>
+
+    <div class="solution">
+      <div class="solution-head">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="6" width="15" height="12" rx="1"/><path d="M16 10h4l3 3v5h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        </div>
+        <h3>Vehicle &amp; Logistics Tracking</h3>
+      </div>
+      <p>ANPR-based truck entry/exit logging, dock dwell-time measurement, empty-vs-loaded truck classification, and automated gate-pass reconciliation with dispatch records.</p>
+    </div>
+
+    <div class="solution">
+      <div class="solution-head">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s-8-5-8-12a8 8 0 0 1 16 0c0 7-8 12-8 12z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Environmental &amp; Hazard Monitoring</h3>
+      </div>
+      <p>Detects polymer dust accumulation, oil/chemical spills, water pooling near electrical, blocked fire exits, and general housekeeping deviations for ESG reporting.</p>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ============ BENEFITS ============ -->
+<section id="benefits">
+  <div class="label">Key Benefits</div>
+  <h2 class="title">Why this matters — in rupees and in boardroom terms.</h2>
+  <p class="subtitle">
+    Written for the Plant Head, Operations Head, and Board — not for a data scientist. Actual
+    impact would be measured against KPIs agreed at the start of implementation.
+  </p>
+
+  <div class="benefit-list">
+    <div class="benefit">
+      <div class="stat">Lower rework &amp; rejection</div>
+      <h4>Direct Cost Savings</h4>
+      <p>Catching stitch failures, print errors, and weaving defects earlier means fewer rejected batches, fewer rework hours, and fewer customer complaints reaching finished-goods dispatch.</p>
+    </div>
+    <div class="benefit">
+      <div class="stat">Proactive risk control</div>
+      <h4>Measurable Safety Improvement</h4>
+      <p>PPE compliance shifts from "mostly" to near-total. Near-miss events get captured with video evidence. Lost-time incidents reduce, supporting safer insurance and renewal conversations.</p>
+    </div>
+    <div class="benefit">
+      <div class="stat">Around-the-clock coverage</div>
+      <h4>Fewer Human Errors</h4>
+      <p>A supervisor cannot watch every camera. The AI would. Every missed helmet, unsafe proximity, or quality drift gets flagged consistently across all three shifts.</p>
+    </div>
+    <div class="benefit">
+      <div class="stat">Bottleneck visibility</div>
+      <h4>Higher Productivity</h4>
+      <p>Real-time visibility into dwell time, line balance, and throughput across extrusion, weaving, and stitching — surfacing productivity gains without adding labour or equipment.</p>
+    </div>
+    <div class="benefit">
+      <div class="stat">Faster audit preparation</div>
+      <h4>Audit &amp; Compliance Ready</h4>
+      <p>Automatic, tamper-evident evidence trail for ISO, BRC, FSSC 22000, UN certifications, SEBI disclosures, and individual customer audits — reducing manual compilation.</p>
+    </div>
+    <div class="benefit">
+      <div class="stat">Real-time mobile alerts</div>
+      <h4>Mobile-First Alerts</h4>
+      <p>Critical events would reach the right supervisor's phone via WhatsApp, SMS, or a mobile app — with video clip attached — so no one waits for the next shift briefing.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ============ IMPLEMENTATION ============ -->
+<section id="implementation">
+  <div class="label">Implementation</div>
+  <h2 class="title">No hardware drama. A phased, modular build.</h2>
+  <p class="subtitle">
+    A proposed approach for how we would design, build, and install the platform — starting small
+    with one line or capability, then scaling as your team sees value.
+  </p>
+
+  <div class="impl-grid">
+    <div class="impl-step">
+      <div class="n">Step 01</div>
+      <h4>Survey &amp; Assess</h4>
+      <p>We would walk the floor, inspect existing CCTV quality, identify coverage gaps, and confirm which capabilities apply to which zones.</p>
+    </div>
+    <div class="impl-step">
+      <div class="n">Step 02</div>
+      <h4>Connect &amp; Build</h4>
+      <p>We would connect to existing IP/CCTV via RTSP — no new cameras needed if quality is sufficient — and build the AI models tuned for your lighting and layout.</p>
+    </div>
+    <div class="impl-step">
+      <div class="n">Step 03</div>
+      <h4>Deploy &amp; Alert</h4>
+      <p>On-premise edge device at Silvassa (footage never leaves site), or cloud if preferred. Mobile app and web dashboard go live for the plant team.</p>
+    </div>
+    <div class="impl-step">
+      <div class="n">Step 04</div>
+      <h4>Measure &amp; Scale</h4>
+      <p>Regular value reviews against KPIs agreed at the start. As capabilities prove out on one line, we would scale to more lines and more capabilities at your pace.</p>
+    </div>
+  </div>
+
+  <div class="impl-facts">
+    <div>
+      <div class="k">Hardware Required</div>
+      <div class="v">Your Existing CCTV</div>
+      <div class="d">IP, RTSP-capable, typically ONVIF. We verify feasibility during survey.</div>
+    </div>
+    <div>
+      <div class="k">Deployment Option</div>
+      <div class="v">On-Prem or Cloud</div>
+      <div class="d">On-premise edge server keeps all footage inside Emmbi's network.</div>
+    </div>
+    <div>
+      <div class="k">Access</div>
+      <div class="v">Mobile + Dashboard</div>
+      <div class="d">Live feeds, alerts with video clips, KPI dashboards, audit reports on any device.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ============ WHY US ============ -->
+<section id="why-us">
+  <div class="label">Why Us</div>
+  <h2 class="title">An AI software approach — not another CCTV vendor.</h2>
+  <p class="subtitle">
+    Most vendors you meet will try to sell you new cameras. Our approach is to build the
+    intelligence layer on top of what you already have, shaped by your floor.
+  </p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="n">01</div>
+      <div>
+        <h4>Software, not hardware</h4>
+        <p>Our proposition is the intelligence layer on top of whatever cameras you own. No rip-and-replace, no vendor lock-in on hardware, no padding the scope with unnecessary devices.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="n">02</div>
+      <div>
+        <h4>Custom-built for Emmbi</h4>
+        <p>This is not a packaged "people detector" product. Every capability would be designed around how Emmbi actually operates — CleanTec rules differ from dispatch rules, and the system would know the difference.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="n">03</div>
+      <div>
+        <h4>Collaborative by design</h4>
+        <p>We would work as implementation partners — your plant, safety, and quality teams would shape which scenarios matter first, which KPIs count, and the pace of rollout.</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="n">04</div>
+      <div>
+        <h4>Scalable, modular scope</h4>
+        <p>Start with one line, one capability. Add capabilities, add cameras, add sites over time — pay only for what is built and turned on. No upfront commitment to the full catalogue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ============ SCENARIOS ============ -->
+<section id="scenarios">
+  <div class="label">Use-Case Scenarios</div>
+  <h2 class="title">How the system would behave on a typical day.</h2>
+  <p class="subtitle">
+    Illustrative moments showing how the proposed capabilities would handle common situations
+    at Emmbi's floor once implemented — not past incidents or live examples.
+  </p>
+
+  <div class="scenario">
+    <div class="n">01</div>
+    <div>
+      <h4>Worker enters Type-C/D bay without grounded footwear</h4>
+      <p>11:42 AM. A new contract worker walks onto the conductive-FIBC production bay wearing regular shoes. The static risk here is real — and a supervisor is on the other side of the plant.</p>
+      <div class="outcome">→ Alert with a short video clip would be sent to the floor supervisor in near real-time. Worker escorted out before the line is touched.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="n">02</div>
+    <div>
+      <h4>Smoke detected near polymer granule storage</h4>
+      <p>2:17 AM, night shift. Thin smoke starts rising from a wiring fault in polymer Store-B. The conventional smoke sensor has not yet reached threshold.</p>
+      <div class="outcome">→ Visual smoke model would flag the event early. Plant manager and security alerted immediately. Fire team dispatched before spread.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="n">03</div>
+    <div>
+      <h4>Stitch miss on a Fall-Arrest FIBC</h4>
+      <p>A single missed stitch on a Fall-Arrest bag is not an aesthetic problem — it is a safety-critical defect. On a normal day, it might be caught at final QC. On a busy day, it might not.</p>
+      <div class="outcome">→ Quality model would detect the irregularity at the station. Bag flagged in MES, held, and re-stitched before it leaves the line.</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="n">04</div>
+    <div>
+      <h4>Forklift in pedestrian-only aisle</h4>
+      <p>Shift changeover, 3 PM. A forklift takes a shortcut through a designated pedestrian aisle while workers are walking through. No one sees it at the time.</p>
+      <div class="outcome">→ Forklift operations lead notified with video. Incident logged automatically. Retraining item added to the weekly safety review.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ============ NEXT STEP ============ -->
+<section id="next-step">
+  <div class="label">Next Step</div>
+  <h2 class="title">If these capabilities align with Emmbi's priorities, we can take it forward.</h2>
+  <p class="subtitle">
+    This document is a capabilities proposal — a shared starting point for a conversation. Nothing
+    here is a finished product being sold off the shelf.
+  </p>
+
+  <div class="next-grid">
+    <div class="next-card">
+      <div class="n">01</div>
+      <div>
+        <h4>You decide what matters most</h4>
+        <p>Walk through the ten capabilities with your plant, safety, and quality teams. Identify which ones would create the most value for Emmbi, and which you'd like to start with.</p>
+      </div>
+    </div>
+    <div class="next-card">
+      <div class="n">02</div>
+      <div>
+        <h4>We come and see the floor</h4>
+        <p>If there is interest, we would visit Silvassa to understand your cameras, lines, and priorities in person — no commitment required at that stage.</p>
+      </div>
+    </div>
+    <div class="next-card">
+      <div class="n">03</div>
+      <div>
+        <h4>We share cost &amp; timeline</h4>
+        <p>Based on the scope you'd like to start with, we would share a detailed cost estimate and implementation timeline — tailored to Emmbi, not a boilerplate quote.</p>
+      </div>
+    </div>
+    <div class="next-card">
+      <div class="n">04</div>
+      <div>
+        <h4>We build and install</h4>
+        <p>Only after you approve scope, cost, and timeline do we begin building. From there, it is a collaborative implementation with your team involved at every step.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>VISION AI SYSTEMS  /  PROPOSAL FOR EMMBI INDUSTRIES LIMITED</div>
+</footer>
+
+</body>
+</html>
